@@ -286,8 +286,7 @@ impl GraphicsBackend for WGPUBackend {
         let mut surface = self.surface.borrow_mut();
         let Some(surface) = surface.as_mut() else { return Ok(()) };
 
-        // Prefer FIFO modes over possible Mailbox setting for frame pacing and better energy efficiency.
-        surface_config.present_mode = wgpu::PresentMode::AutoVsync;
+        surface_config.present_mode = wgpu::PresentMode::AutoNoVsync;
         surface_config.width = width.get();
         surface_config.height = height.get();
 
@@ -313,6 +312,7 @@ impl FemtoVGRenderer<WGPUBackend> {
 
         let mut surface_config =
             surface.get_default_config(&adapter, size.width, size.height).unwrap();
+        surface_config.present_mode = wgpu::PresentMode::AutoNoVsync;
 
         let swapchain_capabilities = surface.get_capabilities(&adapter);
         let swapchain_format = swapchain_capabilities
